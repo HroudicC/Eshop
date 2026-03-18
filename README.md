@@ -137,7 +137,7 @@ Projekt nevyžaduje instalaci.
 
 ## Odkazy
 
-- GitHub: 
+- GitHub: https://github.com/HroudicC/Eshop.git
 
 ---
 
