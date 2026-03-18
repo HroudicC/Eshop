@@ -1,0 +1,189 @@
+/* ===== HOME.css ===== */
+
+.main-home {
+    width: 100%;
+}
+
+/* ===== HERO ===== */
+.hero {
+    background-image:
+        linear-gradient(90deg, rgba(10, 27, 45, 0.86), rgba(10, 27, 45, 0.32)),
+        url("https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?q=80&w=2823&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 68vh;
+    margin: 20px;
+    border-radius: 34px;
+    overflow: hidden;
+    padding: 120px 28px;
+    box-shadow: 0 30px 60px rgba(16, 38, 63, 0.16);
+}
+
+
+.home-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1100px;
+    margin: -44px auto 0;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.home-info p {
+    background: rgba(255, 253, 249, 0.92);
+    border: 1px solid rgba(16, 38, 63, 0.08);
+    border-radius: 22px;
+    padding: 22px;
+    color: #4f5d6b;
+    box-shadow: 0 18px 34px rgba(16, 38, 63, 0.08);
+}
+
+.hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-content h2 {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(3.7rem, 8vw, 6.4rem);
+    color: white;
+    text-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    margin-bottom: 18px;
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    max-width: 760px;
+}
+
+.hero-content p {
+    font-size: 1.15rem;
+    margin-bottom: 28px;
+    color: rgba(255, 255, 255, 0.88);
+    max-width: 560px;
+    line-height: 1.7;
+}
+
+.hero .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: linear-gradient(135deg, #c63d2f, #9f2d22);
+    color: white;
+    text-decoration: none;
+    border-radius: 999px;
+    font-weight: 800;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 20px 34px rgba(198, 61, 47, 0.28);
+}
+
+.hero .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ===== SECTIONS ===== */
+.section {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* sjednocený nadpis jako Profile / Orders */
+.section-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 2.8rem;
+    margin-bottom: 30px;
+    color: #10263f;
+    letter-spacing: 0.04em;
+}
+
+/* ===== FEATURED PRODUCTS ===== */
+.featured-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+/* připravený styl pro kartu produktu */
+.featured-product {
+    background: rgba(255, 253, 249, 0.92);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 18px 34px rgba(16,38,63,0.08);
+    border: 1px solid rgba(16, 38, 63, 0.08);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.featured-product:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px rgba(16,38,63,0.12);
+}
+
+.featured-product img {
+    width: 100%;
+    border-radius: 16px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.featured-product h3 {
+    margin: 12px 0 5px;
+    font-size: 1.1rem;
+}
+
+.featured-product span {
+    font-weight: bold;
+    color: #c63d2f;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.featured-product .card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.featured-product .btn-add,
+.featured-product .btn-secondary {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.featured-product .btn-add {
+    background: #10263f;
+    color: white;
+}
+
+.featured-product .btn-add:hover {
+    background: #0a1b2d;
+}
+
+.featured-product .btn-secondary {
+    background: white;
+    color: #0a3877;
+    border: 1px solid #b7cfe5;
+}
+
+.featured-product .btn-secondary:hover {
+    background: #f0f7ff;
+}
+
+@media screen and (max-width: 900px) {
+    .hero {
+        margin: 14px;
+        min-height: auto;
+        padding: 92px 22px;
+    }
+
+    .home-info {
+        grid-template-columns: 1fr;
+        margin-top: 18px;
+    }
+}

@@ -1,0 +1,153 @@
+.product-detail-main {
+    max-width: 1200px;
+    margin: 24px auto 40px;
+    padding: 0 20px;
+}
+
+.detail-topbar {
+    margin-bottom: 12px;
+}
+
+.back-btn {
+    border: none;
+    background: transparent;
+    color: #0a3877;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 8px 0;
+}
+
+.back-btn:hover {
+    color: #1e90ff;
+}
+
+/* =========================
+   PRODUCT-DETAIL.css
+========================= */
+
+.detail-container {
+    margin: 0;
+    padding: 20px 0;
+    display: flex;
+    gap: 50px;
+}
+
+/* IMAGE SECTION */
+.product-image img {
+    width: 450px;
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* RIGHT SIDE */
+.product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.product-info h2 {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.product-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.product-meta span {
+    background: #eef6ff;
+    color: #0a3877;
+    padding: 8px 10px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.price {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #1E90FF; /* accent blue */
+}
+
+/* FORM ELEMENTS */
+.product-info label {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.product-info small {
+    color: #5a6673;
+    font-size: 0.9rem;
+}
+
+input,
+select {
+    padding: 10px;
+    width: 220px;
+    border-radius: 6px;
+    border: 1px solid #D3D3D3;
+    background: white;
+    font-size: 1rem;
+
+}
+
+/* ADD TO CART BUTTON */
+.btn-add {
+    margin-top: 25px;
+    padding: 14px 20px;
+    background: #1E90FF;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-add:hover {
+    background: #0f75d6;
+}
+
+.back-btn:focus-visible,
+.btn-add:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(30, 144, 255, 0.35);
+    outline-offset: 2px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .product-detail-main {
+        margin-top: 12px;
+    }
+
+    .detail-topbar {
+        margin-bottom: 4px;
+    }
+
+    .detail-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .product-info {
+        align-items: center;
+    }
+
+    input,
+    select {
+        width: 60%;
+    }
+}

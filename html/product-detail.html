@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jersey4You - Product Detail</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/product-detail.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="header-left">
+        <h1 class="logo"><a href="index.html">Jersey4You</a></h1>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Jerseys</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="cart.html"> Cart <span id="cart-count" class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="header-right">
+        <input type="text" id="searchBar" class="search-input" placeholder="Search..." aria-label="Search products">
+        <button id="searchBtn" class="search-btn" type="button" aria-label="Search">Search</button>
+    </div>
+</header>
+
+<main id="main-content" class="product-detail-main">
+    <div class="detail-topbar">
+        <button id="backToProductsBtn" class="back-btn" type="button" aria-label="Back to previous page">
+            ← Back to Jerseys
+        </button>
+    </div>
+
+    <section class="detail-container">
+
+        <div class="product-image">
+            <img id="product-img" src="" alt="jerseyPhoto">
+        </div>
+
+        <div class="product-info">
+            <h2 id="product-name"></h2>
+            <p class="price" id="product-price"></p>
+            <div class="product-meta">
+                <span id="product-brand"></span>
+                <span id="product-season"></span>
+                <span id="product-stock"></span>
+            </div>
+
+            <label for="sizeSelect">Size:</label>
+            <select id="sizeSelect">
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+            </select>
+
+            <label for="custom-name">Name on Jersey:</label>
+            <input type="text" id="custom-name" maxlength="15" aria-describedby="customizationHint">
+
+            <label for="custom-number">Number:</label>
+            <input type="number" id="custom-number" min="0" max="99">
+            <small id="customizationHint">Optional customization (max 15 characters, number 0-99).</small>
+
+            <button class="btn-add" id="addToCartBtn">Add to Cart</button>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2025 Jersey4You</p>
+    <div class="footer-links">
+        <a class="footer-link" href="contact.html">Contact</a>
+        <a class="footer-link" href="shipping.html">Shipping & Returns</a>
+    </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="../script/product.js"></script>
+<script src="../script/script.js"></script>
+<script src="../script/product-detail.js"></script>
+
+</body>
+</html>

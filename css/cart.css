@@ -1,0 +1,142 @@
+/* ===== CART.css ===== */
+
+.cart-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.cart-container h2 {
+    margin-bottom: 25px;
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.04em;
+    color: #10263f;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 253, 249, 0.92);
+    padding: 18px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 18px 34px rgba(16,38,63,0.08);
+    border: 1px solid rgba(16, 38, 63, 0.08);
+}
+
+.cart-item img {
+    width: 120px;
+    height: 120px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.item-info h3 {
+    margin: 0 0 5px 0;
+}
+
+.item-info p {
+    margin: 2px 0;
+}
+
+.price {
+    font-weight: bold;
+    color: #0a3d62;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity button {
+    width: 30px;
+    height: 30px;
+    background: #10263f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.quantity span {
+    font-size: 18px;
+}
+
+.item-total {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: right;
+}
+
+.cart-summary {
+    margin-top: 30px;
+    text-align: right;
+    font-size: 20px;
+    background: rgba(255, 253, 249, 0.92);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 18px 34px rgba(16,38,63,0.08);
+    border: 1px solid rgba(16, 38, 63, 0.08);
+}
+
+.continue-shopping-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #0a3877;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.continue-shopping-link:hover {
+    color: #1e90ff;
+}
+
+.checkout-btn {
+    margin-top: 15px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #c63d2f, #9f2d22);
+    color: white;
+    border: none;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.checkout-btn:hover {
+    background: #9f2d22;
+}
+
+.cart-empty {
+    background: rgba(255, 253, 249, 0.92);
+    border: 1px dashed rgba(16, 38, 63, 0.16);
+    border-radius: 18px;
+    padding: 18px;
+    color: #4f5d6b;
+}
+
+@media screen and (max-width: 800px) {
+    .cart-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .cart-item img {
+        margin: 0 auto;
+    }
+
+    .item-total {
+        text-align: center;
+    }
+
+    .cart-summary {
+        text-align: center;
+    }
+}

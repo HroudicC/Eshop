@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jersey4You - Order Confirmed</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<header class="header">
+    <div class="header-left">
+        <h1 class="logo"><a href="index.html">Jersey4You</a></h1>
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Jerseys</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="cart.html"> Cart <span id="cart-count" class="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="header-right">
+        <input type="text" id="searchBar" class="search-input" placeholder="Search..." aria-label="Search products">
+        <button id="searchBtn" class="search-btn" type="button" aria-label="Search">Search</button>
+    </div>
+</header>
+
+<main id="main-content" class="checkout-page">
+    <section class="checkout-intro">
+        <p class="eyebrow">Order Confirmed</p>
+        <h2>Thank you for your order</h2>
+        <p>Your order has been saved successfully. You can continue shopping or review the full history in your profile.</p>
+    </section>
+
+    <section class="checkout-layout">
+        <article class="checkout-form success-panel">
+            <h3>Confirmation</h3>
+            <p id="successOrderId">Order ID: -</p>
+            <p id="successOrderDate">Date: -</p>
+            <p id="successOrderCustomer">Customer: -</p>
+            <div class="checkout-actions">
+                <a href="products.html" class="continue-shopping-link">Continue Shopping</a>
+                <a href="profile.html" class="checkout-submit-btn checkout-link-btn">View Orders</a>
+            </div>
+        </article>
+
+        <aside class="checkout-summary">
+            <h3>Order Summary</h3>
+            <div id="successSummaryItems" class="checkout-summary-items"></div>
+            <div class="checkout-total-row">
+                <span>Total</span>
+                <strong id="successOrderTotal">$0.00</strong>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<footer class="footer">
+    <p>© 2025 Jersey4You</p>
+    <div class="footer-links">
+        <a class="footer-link" href="contact.html">Contact</a>
+        <a class="footer-link" href="shipping.html">Shipping & Returns</a>
+    </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="../script/product.js"></script>
+<script src="../script/script.js"></script>
+</body>
+</html>

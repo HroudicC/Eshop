@@ -1,0 +1,240 @@
+/* =========================
+   PROFILE + ORDERS LAYOUT
+========================= */
+
+.profile-container,
+.orders-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+
+.profile-container h2,
+.orders-container h2 {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.04em;
+    color: #10263f;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   USER CARD
+========================= */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: rgba(255, 253, 249, 0.92);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+
+.profile-form {
+    display: grid;
+    gap: 10px;
+    background: rgba(255, 253, 249, 0.92);
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.profile-form label {
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.profile-form input {
+    border: 1px solid #d8e2ec;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 1rem;
+}
+
+.profile-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn-secondary {
+    padding: 10px 16px;
+    background: white;
+    color: #10263f;
+    border: 1px solid rgba(16, 38, 63, 0.16);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    background: #f0f7ff;
+}
+
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 22px;
+}
+
+.profile-info p {
+    margin: 4px 0;
+    color: #555;
+}
+
+.edit-btn {
+    margin-top: 10px;
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #c63d2f, #9f2d22);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    background: #9f2d22;
+}
+
+/* =========================
+   ORDER CARD
+========================= */
+
+.order-card {
+    background: rgba(255, 253, 249, 0.92);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+/* ORDER HEADER */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* STATUS COLORS */
+.status {
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+}
+
+.status.delivered { background: #28a745; }
+.status.shipped { background: #ffc107; color: black; }
+.status.pending { background: #ff8800; }
+.status.processing { background: #007bff; }
+
+/* ORDER PRODUCTS LIST */
+.order-products {
+    margin-bottom: 20px;
+}
+
+.order-date {
+    color: #666;
+    margin-bottom: 16px;
+}
+
+.order-product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-product:last-child {
+    border-bottom: none;
+}
+
+.order-product img {
+    width: 120px;
+    height: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.order-product h4 {
+    margin: 0;
+    font-size: 18px;
+    color: #222;
+}
+
+.order-product p {
+    margin: 5px 0;
+    color: #555;
+}
+
+/* ORDER FOOTER */
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 2px solid #eee;
+    padding-top: 15px;
+}
+
+.order-footer p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.orders-empty {
+    color: #555;
+    background: rgba(255, 253, 249, 0.92);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.orders-empty p {
+    margin: 0;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media screen and (max-width: 800px) {
+
+    .profile-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .avatar {
+        width: 100px;
+        height: 100px;
+    }
+
+    .order-product {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .order-footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}
