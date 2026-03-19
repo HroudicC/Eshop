@@ -49,13 +49,12 @@ function initProductDetail() {
     const imgEl = document.getElementById("product-img");
     const brandEl = document.getElementById("product-brand");
     const seasonEl = document.getElementById("product-season");
-    const stockEl = document.getElementById("product-stock");
     const sizeSelect = document.getElementById("sizeSelect");
     const customNameInput = document.getElementById("custom-name");
     const numberInput = document.getElementById("custom-number");
     const addToCartBtn = document.getElementById("addToCartBtn");
 
-    if (!nameEl || !priceEl || !imgEl || !brandEl || !seasonEl || !stockEl || !sizeSelect || !customNameInput || !numberInput || !addToCartBtn) {
+    if (!nameEl || !priceEl || !imgEl || !brandEl || !seasonEl || !sizeSelect || !customNameInput || !numberInput || !addToCartBtn) {
         return;
     }
 
@@ -65,7 +64,6 @@ function initProductDetail() {
     imgEl.alt = product.name;
     brandEl.textContent = `Brand: ${product.brand}`;
     seasonEl.textContent = `Season: ${product.season}`;
-    stockEl.textContent = `In stock: ${product.stock}`;
 
     numberInput.addEventListener("input", () => {
         const clamped = clampJerseyNumber(numberInput.value);

@@ -73,6 +73,7 @@ function getDefaultProfile() {
         name: "User1234",
         email: "user@example.com",
         phone: "",
+        avatar: "https://placehold.co/120x120?text=User",
         address: "",
         city: "",
         zip: "",
@@ -89,6 +90,7 @@ function normalizeProfile(profile) {
         name: typeof profile.name === "string" && profile.name.trim() ? profile.name.trim() : defaults.name,
         email: typeof profile.email === "string" && profile.email.trim() ? profile.email.trim() : defaults.email,
         phone: typeof profile.phone === "string" ? profile.phone.trim() : defaults.phone,
+        avatar: typeof profile.avatar === "string" && profile.avatar.trim() ? profile.avatar.trim() : defaults.avatar,
         address: typeof profile.address === "string" ? profile.address.trim() : defaults.address,
         city: typeof profile.city === "string" ? profile.city.trim() : defaults.city,
         zip: typeof profile.zip === "string" ? profile.zip.trim() : defaults.zip,
@@ -438,30 +440,7 @@ function createProductCard(product) {
     const price = document.createElement("p");
     price.className = "price";
     price.textContent = `$${formatPrice(product.price)}`;
-
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-
-    const detailsBtn = document.createElement("button");
-    detailsBtn.type = "button";
-    detailsBtn.className = "btn-secondary";
-    detailsBtn.textContent = "Details";
-    detailsBtn.addEventListener("click", event => {
-        event.stopPropagation();
-        goToProductDetail(product.id);
-    });
-
-    const addBtn = document.createElement("button");
-    addBtn.type = "button";
-    addBtn.className = "btn-add";
-    addBtn.textContent = "Add to Cart";
-    addBtn.addEventListener("click", event => {
-        event.stopPropagation();
-        addToCart(product.id);
-    });
-
-    actions.append(detailsBtn, addBtn);
-    item.append(image, title, price, actions);
+    item.append(image, title, price);
 
     item.addEventListener("click", () => goToProductDetail(product.id));
     item.addEventListener("keydown", event => {
@@ -559,6 +538,9 @@ function renderFeaturedProducts() {
     featured.forEach(product => {
         const item = document.createElement("article");
         item.className = "featured-product";
+        item.tabIndex = 0;
+        item.setAttribute("role", "button");
+        item.setAttribute("aria-label", `Open details for ${product.name}`);
 
         const image = document.createElement("img");
         image.src = product.img;
@@ -570,24 +552,15 @@ function renderFeaturedProducts() {
 
         const price = document.createElement("span");
         price.textContent = `$${formatPrice(product.price)}`;
+        item.append(image, title, price);
 
-        const actions = document.createElement("div");
-        actions.className = "card-actions";
-
-        const detailsBtn = document.createElement("button");
-        detailsBtn.type = "button";
-        detailsBtn.className = "btn-secondary";
-        detailsBtn.textContent = "Details";
-        detailsBtn.addEventListener("click", () => goToProductDetail(product.id));
-
-        const addBtn = document.createElement("button");
-        addBtn.type = "button";
-        addBtn.className = "btn-add";
-        addBtn.textContent = "Add";
-        addBtn.addEventListener("click", () => addToCart(product.id));
-
-        actions.append(detailsBtn, addBtn);
-        item.append(image, title, price, actions);
+        item.addEventListener("click", () => goToProductDetail(product.id));
+        item.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                goToProductDetail(product.id);
+            }
+        });
 
         fragment.appendChild(item);
     });
@@ -795,13 +768,20 @@ function renderOrdersProfile() {
 
 function renderProfileSummary() {
     const profile = loadProfile();
+    const avatarEl = document.getElementById("profileAvatar");
     const nameEl = document.getElementById("profileName");
     const emailEl = document.getElementById("profileEmail");
     const phoneEl = document.getElementById("profilePhone");
     const memberEl = document.getElementById("profileMemberSince");
 
-    if (!nameEl || !emailEl || !phoneEl || !memberEl) return;
+    if (!avatarEl || !nameEl || !emailEl || !phoneEl || !memberEl) return;
 
+    avatarEl.src = profile.avatar;
+    avatarEl.alt = `${profile.name} profile picture`;
+    avatarEl.onerror = () => {
+        avatarEl.onerror = null;
+        avatarEl.src = getDefaultProfile().avatar;
+    };
     nameEl.textContent = profile.name;
     emailEl.textContent = `Email: ${profile.email}`;
     phoneEl.textContent = `Phone: ${profile.phone || "Not set"}`;
@@ -826,6 +806,7 @@ function initProfileForm() {
     form.elements.name.value = profile.name;
     form.elements.email.value = profile.email;
     form.elements.phone.value = profile.phone;
+    form.elements.avatar.value = profile.avatar;
     form.elements.address.value = profile.address;
     form.elements.city.value = profile.city;
     form.elements.zip.value = profile.zip;
@@ -836,6 +817,7 @@ function initProfileForm() {
         form.elements.name.value = currentProfile.name;
         form.elements.email.value = currentProfile.email;
         form.elements.phone.value = currentProfile.phone;
+        form.elements.avatar.value = currentProfile.avatar;
         form.elements.address.value = currentProfile.address;
         form.elements.city.value = currentProfile.city;
         form.elements.zip.value = currentProfile.zip;
@@ -848,6 +830,7 @@ function initProfileForm() {
         form.elements.name.value = currentProfile.name;
         form.elements.email.value = currentProfile.email;
         form.elements.phone.value = currentProfile.phone;
+        form.elements.avatar.value = currentProfile.avatar;
         form.elements.address.value = currentProfile.address;
         form.elements.city.value = currentProfile.city;
         form.elements.zip.value = currentProfile.zip;
@@ -863,6 +846,7 @@ function initProfileForm() {
             name: form.elements.name.value,
             email: form.elements.email.value,
             phone: form.elements.phone.value,
+            avatar: form.elements.avatar.value,
             address: form.elements.address.value,
             city: form.elements.city.value,
             zip: form.elements.zip.value,
